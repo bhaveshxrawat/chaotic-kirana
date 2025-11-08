@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
-import type { Product } from "../types/product";
-import { formatPrice } from "../utils/formatters";
-import DeleteIcon from "./icons/DeleteIcon";
-import HeartIcon from "./icons/HeartIcon";
-import Button from "./ui/button";
+import DeleteIcon from "@/components/icons/DeleteIcon";
+import HeartIcon from "@/components/icons/HeartIcon";
+import Button from "@/components/ui/Button";
+import type { Product } from "@/types/product";
+import { formatPrice } from "@/utils/formatters";
 
 interface ProductCardProps {
 	product: Product;
@@ -37,35 +37,34 @@ export default function ProductCard({ product }: ProductCardProps) {
 			/>
 			<div className="flex flex-col gap-2">
 				<div className="flex flex-col gap-1">
-					<h3
-						className="text-[#450a10] font-medium text-[20px]"
-						id={product.name}
-					>
+					<h3 className="text-ck-950 font-medium text-xl" id={product.name}>
 						{product.name}
 					</h3>
-					<p className="text-[#7f1d26] text-[12px]" id="product-description">
+					<p className="text-ck-950/80 text-xs" id="product-description">
 						{product.description}
 					</p>
 				</div>
 				<div className="flex items-center justify-between">
 					<div className="flex items-center gap-2">
-						<Button
-							onClick={handleLike}
-							className="flex items-center gap-0.5 hover:opacity-80 transition-opacity"
-							aria-label="Like product"
-						>
-							<HeartIcon width={18} height={16} color="#450a10" />
-							<span className="text-[#450a10] text-[16px]">{likes}</span>
-						</Button>
+						<div className="relative flex items-center gap-0.5">
+							<Button
+								onClick={handleLike}
+								className="p-1 hover:opacity-80 transition-opacity before:absolute before:inset-0"
+								aria-label="Like product"
+							>
+								<HeartIcon width={18} height={16} color="#450a10" />
+							</Button>
+								<span className="text-ck-950 w-[3ch]">{likes}</span>
+						</div>
 						<Button
 							onClick={() => {}}
-							className="hover:opacity-80 transition-opacity"
+							className="p-1 hover:opacity-80 transition-opacity"
 							aria-label="Delete product"
 						>
 							<DeleteIcon width={13} height={15} color="#450a10" />
 						</Button>
 					</div>
-					<span className="text-[#450a10] font-bold text-[18px]">
+					<span className="text-ck-950 font-bold text-lg">
 						{formatPrice(product.price)}
 					</span>
 				</div>

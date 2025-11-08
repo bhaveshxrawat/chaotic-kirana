@@ -2,15 +2,17 @@
 @import "@fontsource/rubik-glitch";
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Rubik Variable", sans-serif;
   --font-accent: "Rubik Glitch", sans-serif;
 
+  --color-ck-50: hsl(355 86% 97%);
   --color-ck-100: hsl(354 93% 94%);
   --color-ck-200: hsl(354 96% 89%);
   --color-ck-300: hsl(354 94% 82%);
   --color-ck-400: hsl(354 91% 71%);
-  --color-ck-50: hsl(355 86% 97%);
   --color-ck-500: hsl(354 84% 60%);
   --color-ck-600: hsl(354 72% 51%);
   --color-ck-700: hsl(354 74% 39%);

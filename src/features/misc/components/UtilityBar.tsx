@@ -1,8 +1,8 @@
-import { formatItemCount } from "../utils/formatters";
-import AddIcon from "./icons/AddIcon";
-import ChaosMeterIcon from "./icons/ChaosMeterIcon";
-import RefreshIcon from "./icons/RefreshIcon";
-import Button from "./ui/button";
+import AddIcon from "@/components/icons/AddIcon";
+import ChaosMeterIcon from "@/components/icons/ChaosMeterIcon";
+import RefreshIcon from "@/components/icons/RefreshIcon";
+import Button from "@/components/ui/Button";
+import { formatItemCount } from "@/utils/formatters";
 
 export default function UtilityBar() {
 	return (

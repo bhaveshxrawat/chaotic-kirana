@@ -3,6 +3,7 @@ import { v } from 'convex/values'
 
 export default defineSchema({
   users: defineTable({
+    usernameHash: v.string(),
     username: v.string()
   }),
   products: defineTable({

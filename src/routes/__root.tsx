@@ -6,6 +6,9 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { getCookie } from "@tanstack/react-start/server";
+import { cookieName } from "@/constants";
+import { usernameHash } from "@/services/username";
 import Header from "../components/Header";
 import { ThemeProvider } from "../context/ThemeContext";
 import ConvexProvider from "../integrations/convex/provider";
@@ -17,6 +20,12 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
+	beforeLoad: () => {
+		const cookie = getCookie(cookieName);
+		if (!cookie) {
+			usernameHash();
+		}
+	},
 	head: () => ({
 		meta: [
 			{

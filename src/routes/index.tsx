@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ProductList from "@/components/ProductList";
-import UtilityBar from "@/components/UtilityBar";
+import UtilityBar from "@/features/misc/components/UtilityBar";
+import ProductList from "@/features/products/components/ProductList.tsx";
 
 export const Route = createFileRoute("/")({ component: App });
 
@@ -12,4 +12,3 @@ function App() {
 		</main>
 	);
 }
-	

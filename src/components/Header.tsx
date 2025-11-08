@@ -1,6 +1,6 @@
 import { useTheme } from "@/context/ThemeContext";
 import ThemeToggleIcon from "./icons/ThemeToggleIcon";
-import Button from "./ui/button";
+import Button from "./ui/Button";
 
 export default function Header() {
 	const { toggleTheme } = useTheme();
@@ -14,7 +14,7 @@ export default function Header() {
 				className="p-0 hover:opacity-80 transition-opacity"
 				aria-label="Toggle theme"
 			>
-				<ThemeToggleIcon width={24} height={24} color="#450a10" />
+				<ThemeToggleIcon width={24} height={24} color="#450a10" className="transition-[rotate] dark:rotate-180"/>
 			</Button>
 		</header>
 	);
