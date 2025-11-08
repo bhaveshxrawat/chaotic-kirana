@@ -1,15 +1,42 @@
+@import "@fontsource-variable/rubik";
+@import "@fontsource/rubik-glitch";
 @import "tailwindcss";
 
-body {
-  @apply m-0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-sans: "Rubik Variable", sans-serif;
+  --font-accent: "Rubik Glitch", sans-serif;
+
+  --color-ck-100: hsl(354 93% 94%);
+  --color-ck-200: hsl(354 96% 89%);
+  --color-ck-300: hsl(354 94% 82%);
+  --color-ck-400: hsl(354 91% 71%);
+  --color-ck-50: hsl(355 86% 97%);
+  --color-ck-500: hsl(354 84% 60%);
+  --color-ck-600: hsl(354 72% 51%);
+  --color-ck-700: hsl(354 74% 39%);
+  --color-ck-800: hsl(354 70% 35%);
+  --color-ck-900: hsl(354 63% 31%);
+  --color-ck-950: hsl(354 75% 15%);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+@layer base {
+  button {
+    cursor: pointer;
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
+@layer animation {
+  .glitch {
+    &:hover {
+      animation: glitchEffect 300ms forwards 4
+    }
+  }
+  @keyframes glitchEffect{
+    to {
+      font-family: "Rubik Glitch";
+    }
+  }
 }

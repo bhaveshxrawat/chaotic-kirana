@@ -10,17 +10,20 @@ export const getRouter = () => {
   const rqContext = TanstackQuery.getContext()
 
   const router = createRouter({
-    routeTree,
-    context: { ...rqContext },
-    defaultPreload: 'intent',
-    Wrap: (props: { children: React.ReactNode }) => {
-      return (
-        <TanstackQuery.Provider {...rqContext}>
-          {props.children}
-        </TanstackQuery.Provider>
-      )
-    },
-  })
+			routeTree,
+			context: { ...rqContext },
+			defaultPreload: "intent",
+			defaultNotFoundComponent: () => {
+				return <h1>Not found</h1>;
+			},
+			Wrap: (props: { children: React.ReactNode }) => {
+				return (
+					<TanstackQuery.Provider {...rqContext}>
+						{props.children}
+					</TanstackQuery.Provider>
+				);
+			},
+		})
 
   setupRouterSsrQueryIntegration({ router, queryClient: rqContext.queryClient })
 

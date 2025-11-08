@@ -15,9 +15,8 @@ export default defineSchema({
   })
   .index("by_name", ["title"]),
   likes: defineTable({
-    productID: v.id("products"),
+    productId: v.id("products"),
     user: v.id("users"),
-    value: v.union(v.literal(0), v.literal(1))
   })
-  .index("by_product", ["productID"])
+  .index("by_product", ["productId"]).index("by_product_and_user", ["productId", "user"])
 })
